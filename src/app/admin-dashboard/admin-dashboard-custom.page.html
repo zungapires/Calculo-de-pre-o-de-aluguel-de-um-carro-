@@ -1,0 +1,37 @@
+<!-- admin-dashboard-custom.page.html -->
+
+<ion-content style="--background: url('/assets/imagens/cars1.jpg') no-repeat center center / cover;">
+  <nav class="navbar">
+    <ion-buttons>
+      <ion-button routerLink="/registro">
+        <ion-icon name="add-circle" slot="start"></ion-icon>
+        <span>Registrar</span>
+      </ion-button>
+      <ion-button routerLink="/visualizar">
+        <ion-icon name="list" slot="start"></ion-icon>
+        <span>Visualizar</span>
+      </ion-button>
+      <ion-button routerLink="/pesquisar">
+        <ion-icon name="search" slot="start"></ion-icon>
+        <span>Pesquisar</span>
+      </ion-button>
+      <ion-button routerLink="/home">
+        <ion-icon name="calculator-outline" slot="start"></ion-icon>
+        <span>Dylen rent a car</span>
+      </ion-button>
+      <ion-button routerLink="/recibos">
+        <ion-icon name="document-text-outline" slot="start"></ion-icon>
+        <span>Recibos</span>
+      </ion-button>
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      
+        <span>Sair</span>
+      </ion-button>
+    </ion-buttons>
+  </nav>
+
+  <div class="center-welcome">
+    <h1>Bem vindo, {{ loggedUserName }}</h1>
+  </div>
+</ion-content>

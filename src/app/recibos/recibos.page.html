@@ -1,0 +1,132 @@
+<ion-header>
+  <ion-toolbar class="recibos-toolbar">
+    <div class="recibos-header-container">
+      <div class="header-left">
+        <div class="icon-row">
+          
+          <span class="icon-paw">
+         
+          </span>
+        </div>
+        <div class="title-block recibos-title-block">
+          <h1 class="header-title recibos-title">Histórico de Recibos</h1>
+          <p class="header-subtitle recibos-subtitle">Registos de emissões e impressões — mantenha o arquivo organizado</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+  <div class="count recibos-count">{{ receipts.length || 0 }} recibo(s)</div>
+  <button class="btn-primary small" routerLink="/home">Novo Recibo</button>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="recibos-background"></div>
+  <div class="recibos-container">
+    <div class="recibos-toolbar-actions">
+      <div class="search-wrapper">
+        <input type="text" placeholder="Pesquisar por nome, data ou local" [(ngModel)]="searchTerm" class="search-input" />
+      </div>
+    </div>
+
+    <div *ngIf="receipts && receipts.length > 0" class="grid">
+      <div class="recibo-card" *ngFor="let r of filteredReceipts" (click)="viewDetails(r)">
+        <div class="card-left">
+          <div class="card-avatar">{{ r.userName?.charAt(0)?.toUpperCase() }}</div>
+          <div class="details">
+            <div class="name">{{ r.userName }}</div>
+            <div class="info">{{ (r.date | date:'short') }} • {{ r.location }}</div>
+          </div>
+        </div>
+
+        <div class="card-middle">
+          <div class="card-body">
+            <div class="card-row">
+              <div class="label">Total</div>
+              <div class="value">{{ r.valores.precoTotal | number:'1.2-2' }} MT</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-primary" (click)="viewDetails(r); $event.stopPropagation();">Ver Recibo</button>
+          <button class="btn-outline btn-print" (click)="printReceiptById(r.id); $event.stopPropagation();">Imprimir</button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!receipts || receipts.length === 0" class="empty">
+      <ion-icon name="inbox-outline" size="large"></ion-icon>
+      <p>Nenhum recibo encontrado.</p>
+    </div>
+  </div>
+
+    <!-- Preview panel (parcialmente em tela cheia) -->
+    <div class="preview-backdrop" *ngIf="previewOpen" (click)="closePreview()"></div>
+    <div class="preview-panel" *ngIf="previewOpen">
+      <div class="preview-header">
+        <div>
+          <h3>Visualizar Recibo</h3>
+          <small>{{ selectedReceipt?.userName }} • {{ selectedReceipt?.date | date:'short' }}</small>
+        </div>
+        <div class="preview-actions">
+          <button class="btn-outline" (click)="closePreview()">Fechar</button>
+          <button class="btn-gradient" (click)="printReceipt()">Imprimir</button>
+        </div>
+      </div>
+
+      <div class="preview-body">
+        <div *ngIf="!selectedReceipt" class="preview-empty">
+          <p>Recibo não disponível para visualização.</p>
+        </div>
+        <!-- Preview para Recibo de Aluguer de Carro (dados vindos de ResultadoPage) -->
+        <div *ngIf="selectedReceipt" class="preview-result-root">
+          <h2 class="titulo-principal">Recibo de Aluguel de Veículo</h2>
+          <div class="subtitulo">Resumo do cálculo e valores cobrados</div>
+
+          <div class="resultado-card">
+            <div class="meta-row">
+              <div class="meta-item">Data: <b>{{ selectedReceipt?.date | date:'short' }}</b></div>
+              <div class="meta-item">Emitido por: <b>{{ selectedReceipt?.userName }}</b></div>
+            </div>
+
+            <div class="resumo-row">
+              <div class="resumo-col">
+                <div class="resumo-label">Dados do Aluguel</div>
+                <div class="resumo-info">
+                  <div>Veículo: <b>{{ selectedReceipt?.carType }}</b></div>
+                  <div>Dias: <b>{{ selectedReceipt?.days }}</b></div>
+                  <div>Quilómetros Percorridos: <b>{{ selectedReceipt?.totalKm }} km</b></div>
+                </div>
+              </div>
+
+              <div class="resumo-col">
+                <div class="resumo-label">Cálculo de Custos</div>
+                <div class="resumo-info">
+                  <div>Taxa Diária: <b>{{ selectedReceipt?.dailyRate | number:'1.0-0' }} MT</b></div>
+                  <div>Custo Base (dias × taxa): <b>{{ selectedReceipt?.baseCost | number:'1.0-0' }} MT</b></div>
+                  <div>Quilómetros Permitidos: <b>{{ selectedReceipt?.allowedKm }} km</b></div>
+                  <div *ngIf="selectedReceipt?.extraKm > 0">Quilómetros Extra: <b>{{ selectedReceipt?.extraKm }} km</b></div>
+                  <div *ngIf="selectedReceipt?.blocks > 0">Blocos (50%): <b>{{ selectedReceipt?.blocks }}</b></div>
+                  <div *ngIf="selectedReceipt?.penalty > 0">Penalidade: <b>{{ selectedReceipt?.penalty | number:'1.2-2' }} MT</b></div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="linha-divisoria" />
+
+            <div class="custos-section">
+              <div class="custos-lista">
+                <div class="custos-item"><span>Subtotal</span><span>{{ selectedReceipt?.valores?.baseCost | number:'1.2-2' }} MT</span></div>
+                <div class="custos-item"><span>Penalidade</span><span>{{ selectedReceipt?.valores?.penalty | number:'1.2-2' }} MT</span></div>
+                <div class="custos-item"><span>IVA</span><span>{{ selectedReceipt?.valores?.iva | number:'1.2-2' }} MT</span></div>
+              </div>
+              <div class="total-row"><span>Total a Pagar</span><span>{{ selectedReceipt?.valores?.precoTotal | number:'1.2-2' }} MT</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</ion-content>

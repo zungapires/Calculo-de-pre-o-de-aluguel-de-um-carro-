@@ -1,0 +1,136 @@
+ion-content {
+  --background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('../../assets/imagens/karl-kohler-Hf1rAKkfMAg-unsplash.jpg') no-repeat center center / cover;
+}
+
+ion-header {
+  ion-toolbar {
+    --background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+
+    ion-title {
+      color: white;
+      font-weight: 600;
+      font-size: 24px;
+      text-align: center;
+      padding: 15px 0;
+    }
+  }
+}
+
+.search-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 20px auto;
+
+  ion-item {
+    --background: rgba(255, 255, 255, 0.95);
+    --border-radius: 25px;
+    margin-bottom: 20px;
+    --padding-start: 20px;
+    --padding-end: 20px;
+    --inner-padding-end: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    ion-input {
+      --color: #333;
+      font-size: 16px;
+      --placeholder-color: #666;
+      --placeholder-opacity: 0.8;
+    }
+  }
+
+  ion-button {
+    margin-bottom: 30px;
+    height: 50px;
+    --border-radius: 25px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+
+    &[color="success"] {
+      --background: #2dd36f;
+      --box-shadow: 0 4px 15px rgba(45, 211, 111, 0.3);
+      
+      &:hover {
+        --background: #28bd62;
+        transform: translateY(-2px);
+      }
+    }
+
+    &[color="danger"] {
+      --background: #ea0909;
+      --box-shadow: 0 4px 15px rgba(234, 9, 9, 0.3);
+      
+      &:hover {
+        --background: #cc0808;
+        transform: translateY(-2px);
+      }
+    }
+
+    ion-icon {
+      margin-right: 10px;
+      font-size: 20px;
+    }
+  }
+}
+
+.results-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    color: #333;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-left: 20px;
+  }
+
+  ion-list {
+    background: transparent;
+
+    ion-item {
+      --background: transparent;
+      --border-color: rgba(0, 0, 0, 0.1);
+      --padding-start: 20px;
+      --padding-end: 20px;
+      --inner-padding-end: 20px;
+      margin-bottom: 10px;
+
+      &:last-child {
+        --border-color: transparent;
+      }
+
+      ion-label {
+        color: #333;
+        font-size: 16px;
+        font-weight: 500;
+
+        &[color="tertiary"] {
+          color: #3880ff;
+        }
+      }
+    }
+  }
+}
+
+.error-message {
+  ion-text {
+    p {
+      color: #ea0909;
+      text-align: center;
+      font-size: 16px;
+      margin: 20px 0;
+      padding: 10px 20px;
+      background: rgba(234, 9, 9, 0.1);
+      border-radius: 10px;
+    }
+  }
+}

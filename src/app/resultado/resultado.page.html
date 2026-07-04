@@ -1,0 +1,123 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <!-- Use ion-back-button for consistent native back icon and behavior -->
+      <ion-back-button defaultHref="home" (click)="goBackToHome()" class="back-btn"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Resultado do Cálculo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content (ionScroll)="onContentScroll($event)" scrollEvents="true">
+  <div class="page-wrap">
+    <div class="card-container">
+
+      <!-- Cards resumo: Tipo | Dias | Quilômetros -->
+      <ion-grid>
+        <ion-row>
+          <ion-col size="4">
+            <ion-card class="info-card small-card">
+              <ion-card-header>
+                <ion-icon name="car-sport-outline"></ion-icon>
+                <ion-card-title>Tipo</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <p class="muted">{{ carType | titlecase }}</p>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <ion-col size="4">
+            <ion-card class="info-card small-card">
+              <ion-card-header>
+                <ion-icon name="calendar-outline"></ion-icon>
+                <ion-card-title>Dias</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <p class="muted"><strong>{{ days }} dia{{ days>1 ? 's' : '' }}</strong></p>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+
+          <ion-col size="4">
+            <ion-card class="info-card small-card">
+              <ion-card-header>
+                <ion-icon name="speedometer-outline"></ion-icon>
+                <ion-card-title>Quilômetros</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <p class="muted"><strong>{{ totalKm }} km</strong></p>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <!-- Detalhamento -->
+      <div class="details-box">
+        <ion-list lines="full">
+        <ion-list-header>
+          <ion-label>Detalhamento de Custos</ion-label>
+        </ion-list-header>
+
+        <ion-item>
+          <ion-label>Taxa Diária</ion-label>
+          <ion-note slot="end">{{ dailyRate | number:'1.0-0' }} MT</ion-note>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Número de Dias</ion-label>
+          <ion-note slot="end">× {{ days }}</ion-note>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Custo Base</ion-label>
+          <ion-note slot="end">{{ baseCost | number:'1.0-0' }} MT</ion-note>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Quilômetros Permitidos</ion-label>
+          <ion-note slot="end">{{ allowedKm }} km</ion-note>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Quilômetros Percorridos</ion-label>
+          <ion-note slot="end">{{ totalKm }} km</ion-note>
+        </ion-item>
+
+        <ion-item *ngIf="totalKm - allowedKm > 0">
+          <ion-label>Penalidade (blocos de 50%)</ion-label>
+          <ion-note slot="end">
+            {{ computeBlocksDisplay() }} • {{ computePenalty() | number:'1.0-0' }} MT
+          </ion-note>
+        </ion-item>
+
+        <ion-item>
+          <ion-label><strong>Total a Pagar</strong></ion-label>
+          <ion-note slot="end" class="total-value"><strong>{{ precoFinal | number:'1.0-0' }} MT</strong></ion-note>
+        </ion-item>
+        </ion-list>
+      </div>
+
+      <!-- Botões centralizados -->
+      <ion-grid class="buttons-grid">
+        <ion-row>
+          <ion-col size="12" class="center-col">
+            <ion-button expand="block" color="primary" class="emit-button" (click)="saveReceipt()">
+              Emitir Recibo
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+    </div>
+  </div>
+</ion-content>
+
+<!-- Footer -->
+<div class="app-footer" [class.visible]="showFooter">
+  <div class="footer-content">
+    <span>© 2025 - Car Rent BY DYLEN</span>
+    <a href="#" class="footer-link">Termos & Política</a>
+  </div>
+</div>

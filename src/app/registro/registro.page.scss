@@ -1,0 +1,98 @@
+ion-content {
+  --background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('../../assets/imagens/obi-aZKJEvydrNM-unsplash.jpg') no-repeat center center / cover;
+}
+
+ion-header {
+  ion-toolbar {
+    --background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+
+    ion-title {
+      color: white;
+      font-weight: 600;
+      font-size: 24px;
+      text-align: center;
+      padding: 15px 0;
+    }
+  }
+}
+
+ion-content {
+  padding: 20px;
+}
+
+ion-item {
+  --background: rgba(255, 255, 255, 0.9);
+  --border-radius: 12px;
+  margin: 15px 20px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --inner-padding-end: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  &.item-has-focus {
+    --highlight-color: #ea0909;
+  }
+
+  ion-label {
+    color: #333;
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  ion-input {
+    --color: #333;
+    font-size: 16px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+ion-button {
+  margin: 20px;
+  height: 50px;
+  --border-radius: 25px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+
+  &[color="success"] {
+    --background: #2dd36f;
+    --box-shadow: 0 4px 15px rgba(45, 211, 111, 0.3);
+    
+    &:hover {
+      --background: #28bd62;
+      transform: translateY(-2px);
+    }
+  }
+
+  &[color="danger"] {
+    --background: #ea0909;
+    --box-shadow: 0 4px 15px rgba(234, 9, 9, 0.3);
+    
+    &:hover {
+      --background: #cc0808;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.loading-indicator {
+  text-align: center;
+  margin-top: 20px;
+
+  p {
+    font-size: 16px;
+    color: white;
+    margin-top: 10px;
+  }
+}
+ion-title {
+    font-weight: bold;
+    font-size: 20px;
+}
+

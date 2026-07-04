@@ -1,0 +1,35 @@
+
+<ion-content>
+  <ion-header class="ion-no-border">
+    <ion-toolbar>
+      <ion-title>Registrar Usuário</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="form-container">
+    <ion-item>
+      <ion-label position="floating">Nome</ion-label>
+      <ion-input [(ngModel)]="name" placeholder="Digite seu nome" type="text"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">E-mail</ion-label>
+      <ion-input [(ngModel)]="email" type="email" placeholder="Digite seu e-mail"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Senha</ion-label>
+      <ion-input [(ngModel)]="password" type="password" placeholder="Digite sua senha"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" color="success" shape="round" (click)="register()">
+      <ion-icon name="person-add-outline" slot="start"></ion-icon>
+      Registrar
+    </ion-button>
+
+    <ion-button expand="block" shape="round" color="danger" (click)="voltar()">
+      <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+      Voltar
+    </ion-button>
+  </div>
+</ion-content>

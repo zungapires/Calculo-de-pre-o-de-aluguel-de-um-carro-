@@ -1,0 +1,87 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <!-- Use ion-back-button for reliable native back behavior and visibility -->
+      <ion-back-button defaultHref="/" (click)="goBackToDashboard()" class="back-btn"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cálculo de Aluguel</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content (ionScroll)="onContentScroll($event)" scrollEvents="true">
+  <div class="page-wrap">
+    <div class="card-container">
+      <!-- header -->
+      <div class="card-header-custom">
+        <div class="header-row">
+          <ion-icon name="car-sport-outline" class="car-icon"></ion-icon>
+          <div class="header-text">
+            <h2>Cálculo de Aluguel de Carro</h2>
+            <p>Sistema de cálculo de preço de aluguer com taxa por quilometragem</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- tipo de carro -->
+      <div class="section-title">Tipo de Viatura</div>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="carType" (click)="carType = 'pequeno'" [checked]="carType === 'pequeno'">
+          <div class="radio-card" [class.active]="carType === 'pequeno'">
+            <div class="radio-left">
+              <ion-icon name="car-outline"></ion-icon>
+              <div class="radio-labels">
+                <div class="title">Ligeiro</div>
+                <div class="subtitle">2.500 MT/dia</div>
+              </div>
+            </div>
+            <div class="radio-check"></div>
+          </div>
+        </label>
+
+        <label class="radio-option">
+          <input type="radio" name="carType" (click)="carType = 'grande'" [checked]="carType === 'grande'">
+          <div class="radio-card" [class.active]="carType === 'grande'">
+            <div class="radio-left">
+              <ion-icon name="bus-outline"></ion-icon>
+              <div class="radio-labels">
+                <div class="title">Todo Terreno</div>
+                <div class="subtitle">4.000 MT/dia</div>
+              </div>
+            </div>
+            <div class="radio-check"></div>
+          </div>
+        </label>
+      </div>
+
+      <!-- inputs -->
+      <div class="field">
+        <label>Número de Dias</label>
+        <input type="number" [(ngModel)]="days" placeholder="Ex: 5">
+      </div>
+      <div class="field">
+        <label>Quilómetros Totais Percorridos</label>
+        <input type="number" [(ngModel)]="totalKm" placeholder="Ex: 120">
+      </div>
+
+      <div class="limite-info">Limite diário: 50km</div>
+
+      <!-- botão -->
+      <ion-button expand="block" class="btn-calcular"
+        (click)="validarInputs()"
+        [routerLink]="canNavigate ? ['/resultado'] : null"
+        [queryParams]="canNavigate ? { carType: carType, days: days, totalKm: totalKm } : null">
+        <ion-icon slot="start" name="calculator-outline"></ion-icon>
+        Calcular Preço
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Footer -->
+<div class="app-footer" [class.visible]="showFooter">
+  <div class="footer-content">
+    <span>© 2025 - Car Rent BY DYLEN</span>
+    <a href="#" class="footer-link">Termos & Política</a>
+  </div>
+</div>

@@ -1,0 +1,243 @@
+.navbar {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 1rem;
+  backdrop-filter: blur(10px);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+
+  ion-buttons {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  ion-button {
+    --background: rgba(255, 255, 255, 0.1);
+    --border-radius: 12px;
+    --padding-start: 1.5rem;
+    --padding-end: 1.5rem;
+    --padding-top: 1rem;
+    --padding-bottom: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    &:hover {
+      --background: #ea0909;
+      transform: translateY(-2px);
+    }
+
+    ion-icon {
+      font-size: 1.5rem;
+      margin-right: 0.5rem;
+    }
+
+    span {
+      font-size: 1rem;
+    }
+  }
+}
+
+.center-welcome {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+
+  h1 {
+    color: white;
+    font-size: 2.5rem;
+    margin: 0;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 0.5s ease-out;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+ion-content {
+  --background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/assets/imagens/cars1.jpg') no-repeat center center / cover;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.3) 50%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+  }
+}
+ion-toolbar {
+  color: #fff;
+  padding: 5px 10px;
+}
+
+ion-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+ion-button {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-size: 12px; /* Reduz o tamanho da fonte */
+  text-transform: uppercase;
+  padding: 3px 6px; /* Reduz o tamanho dos botões */
+  border-radius: 3px; /* Ajusta as bordas */
+}
+
+ion-button span {
+  margin-left: 3px;
+}
+
+ion-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+ion-title {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* Centraliza a mensagem de boas-vindas */
+.center-welcome {
+  margin-top: 150px; /* Ajusta a posição para ficar abaixo da navbar */
+  height: calc(100vh - 56px); /* ajusta para header */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+.center-welcome h1 {
+  font-size: 36px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  margin: 0;
+}
+
+/* Barra de navegação fixa à direita */
+.right-nav {
+  position: fixed;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 260px;
+  background: rgba(0,0,0,0.45);
+  border-radius: 12px;
+  padding: 8px;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+.right-nav ion-item {
+  --background: transparent;
+  color: #fff;
+  margin: 6px 0;
+  border-radius: 8px;
+}
+
+.right-nav ion-item ion-icon {
+  color: #fff;
+}
+
+/* Barra de navegação vertical no topo */
+.vertical-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 10px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.vertical-nav ion-item {
+  --background: transparent;
+  color: #fff;
+  margin: 6px 0;
+  border-radius: 8px;
+}
+
+.vertical-nav ion-item ion-icon {
+  color: #fff;
+}
+
+.vertical-nav ion-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Barra de navegação horizontal no topo */
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent; /* Sem fundo */
+  padding: 10px;
+  gap: 15px;
+}
+
+ion-button {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+ion-button span {
+  margin-left: 5px;
+}
+
+ion-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Ajustes responsivos: collapse para telas pequenas */
+@media (max-width: 600px) {
+  .right-nav {
+    position: static;
+    transform: none;
+    width: auto;
+    margin: 10px;
+    backdrop-filter: none;
+  }
+
+  .center-welcome {
+    height: auto;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}

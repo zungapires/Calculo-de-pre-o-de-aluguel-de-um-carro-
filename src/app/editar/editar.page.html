@@ -1,0 +1,53 @@
+<ion-content>
+  <ion-header class="ion-no-border">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/visualizar" text="Voltar"></ion-back-button>
+      </ion-buttons>
+      <ion-title>Editar Usuário</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="edit-container">
+    <div class="section-title">
+      <ion-icon name="person-outline"></ion-icon>
+      Informações do Usuário
+    </div>
+
+    <ion-item>
+      <ion-label position="floating">Nome</ion-label>
+      <ion-input [(ngModel)]="user.name" type="text" placeholder="Digite o novo nome"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">E-mail</ion-label>
+      <ion-input [(ngModel)]="user.email" type="email" placeholder="Digite o novo e-mail"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" color="primary" (click)="salvarAlteracoes()">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Salvar Alterações
+    </ion-button>
+
+    <ion-button expand="block" color="danger" (click)="excluirUsuario()">
+      <ion-icon name="trash-outline" slot="start"></ion-icon>
+      Excluir Usuário
+    </ion-button>
+
+    <!-- Mensagens de feedback -->
+    <div class="error-message" *ngIf="errorMessage">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      {{ errorMessage }}
+    </div>
+
+    <div class="success-message" *ngIf="successMessage">
+      <ion-icon name="checkmark-circle-outline"></ion-icon>
+      {{ successMessage }}
+    </div>
+
+    <!-- Loading spinner -->
+    <div class="loading-spinner" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,57 @@
+<ion-content class="login-content" fullscreen   style="--background: url('/assets/imagens/cars1.jpg') no-repeat center center / cover;">
+  <div class="login-wrapper">
+    <div class="login-card">
+      <h2 class="login-title">{{ isRegistering ? 'Registrar' : 'Login' }}</h2>
+      <div class="form-container">
+        <!-- Campos do formulário -->
+        <ion-item>
+          <ion-label position="floating">E-mail</ion-label>
+          <ion-input [(ngModel)]="username" type="email" placeholder="Digite seu e-mail"></ion-input>
+        </ion-item>
+
+        <ion-item *ngIf="isRegistering">
+          <ion-label position="floating">Nome</ion-label>
+          <ion-input [(ngModel)]="name" placeholder="Digite seu nome"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Senha</ion-label>
+          <ion-input [(ngModel)]="password" type="password" placeholder="Digite sua senha"></ion-input>
+        </ion-item>
+
+        <!-- Mensagem de erro -->
+        <ion-item *ngIf="errorMessage" lines="none">
+          <ion-text color="danger">
+            <p>{{ errorMessage }}</p>
+          </ion-text>
+        </ion-item>
+
+        <!-- Botão de ação -->
+        <ion-button expand="block" shape="round"  [disabled]="isProcessing" (click)="login()">
+          {{ isRegistering ? 'Registrar' : 'Entrar' }}
+        </ion-button>
+
+        <!-- Spinner exibido durante o processamento -->
+        <div *ngIf="isProcessing" class="loading-indicator">
+          <ion-spinner name="crescent"></ion-spinner>
+          <p>Processando...</p>
+        </div>
+
+        <!-- Botão para limpar dados de teste -->
+        <ion-button expand="block" fill="outline" color="danger" size="small" (click)="clearTestData()" style="margin-top: 16px;">
+          Limpar Dados de Teste
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<style>
+.login-title {
+  color: #222;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+</style>

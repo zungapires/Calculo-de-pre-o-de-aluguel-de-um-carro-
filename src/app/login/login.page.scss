@@ -1,0 +1,155 @@
+.login-content {
+  --background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/assets/imagens/cars1.jpg') no-repeat center center / cover;
+}
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px 30px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.6s ease-out;
+
+  .login-title {
+    color: #333;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-container {
+  ion-item {
+    --background: rgba(255, 255, 255, 0.8);
+    --border-radius: 12px;
+    --border-color: #ddd;
+    margin-bottom: 20px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+
+    &.item-has-focus {
+      --border-color: #ea0909;
+      --highlight-color: #ea0909;
+    }
+  }
+
+  ion-label {
+    color: #333 !important;
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  ion-input {
+    --color: #333;
+    font-size: 16px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+
+  ion-button {
+    margin-top: 30px;
+    --background: #ea0909;
+    --padding-top: 20px;
+    --padding-bottom: 20px;
+    --box-shadow: 0 4px 15px rgba(234, 9, 9, 0.3);
+    font-weight: 600;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      --background: #cc0808;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.loading-indicator {
+  text-align: center;
+  margin-top: 20px;
+
+  ion-spinner {
+    width: 40px;
+    height: 40px;
+    color: #ea0909;
+  }
+
+  p {
+    color: #666;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+}
+
+ion-text {
+  color: #ea0909;
+  font-size: 14px;
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.login-title {
+  color: #fff;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+ion-button {
+  margin-top: 20px;
+  width: 100%;
+  background: linear-gradient(90deg, #2ecc71 0%, #1abc9c 100%) !important;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  box-shadow: none;
+  letter-spacing: 1px;
+  --background: none;
+}
+
+ion-button:hover {
+  background: linear-gradient(90deg, #27ae60 0%, #16a085 100%) !important;
+}
+
+/* Loading */
+.loading-indicator {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.loading-indicator p {
+  font-size: 14px;
+  color: #222;
+  margin-top: 8px;
+}

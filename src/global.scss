@@ -1,0 +1,156 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Cores do tema */
+:root {
+  --ion-color-primary: #ea0909;
+  --ion-color-primary-rgb: 234, 9, 9;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #ce0808;
+  --ion-color-primary-tint: #ec2222;
+
+  --ion-color-success: #2dd36f;
+  --ion-color-success-rgb: 45, 211, 111;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #28bd62;
+  --ion-color-success-tint: #42d77d;
+
+  --ion-color-danger: #ea0909;
+  --ion-color-danger-rgb: 234, 9, 9;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ce0808;
+  --ion-color-danger-tint: #ec2222;
+}
+
+/* Estilo global para botões */
+ion-button {
+  --border-radius: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  margin: 8px;
+
+  &::part(native) {
+    padding: 12px 24px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  ion-icon {
+    margin-right: 8px;
+    font-size: 18px;
+  }
+
+  &[color="primary"] {
+    --background: var(--ion-color-primary);
+    --background-hover: var(--ion-color-primary-shade);
+    --box-shadow: 0 4px 15px rgba(234, 9, 9, 0.3);
+  }
+
+  &[color="success"] {
+    --background: var(--ion-color-success);
+    --background-hover: var(--ion-color-success-shade);
+    --box-shadow: 0 4px 15px rgba(45, 211, 111, 0.3);
+  }
+
+  &[color="danger"] {
+    --background: var(--ion-color-danger);
+    --background-hover: var(--ion-color-danger-shade);
+    --box-shadow: 0 4px 15px rgba(234, 9, 9, 0.3);
+  }
+
+  &[fill="outline"] {
+    --border-width: 2px;
+    --border-color: var(--ion-color-primary);
+    --color: var(--ion-color-primary);
+    --background: transparent;
+    --background-hover: rgba(234, 9, 9, 0.1);
+
+    &:hover {
+      --border-color: var(--ion-color-primary-shade);
+      --color: var(--ion-color-primary-shade);
+    }
+  }
+
+  &[fill="clear"] {
+    --color: var(--ion-color-primary);
+    --background: transparent;
+    --background-hover: rgba(234, 9, 9, 0.1);
+
+    &:hover {
+      --color: var(--ion-color-primary-shade);
+    }
+
+    &[color="danger"] {
+      --color: var(--ion-color-danger);
+      &:hover {
+        --color: var(--ion-color-danger-shade);
+        --background: rgba(234, 9, 9, 0.1);
+      }
+    }
+  }
+
+  &.button-block {
+    --border-radius: 12px;
+    margin: 16px 8px;
+  }
+}
+
+/* Estilos para botões em cards e items */
+ion-card, ion-item {
+  ion-button {
+    --padding-start: 16px;
+    --padding-end: 16px;
+  }
+}
+
+/* Estilos para botões em headers */
+ion-header {
+  ion-button {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    font-size: 14px;
+  }
+}

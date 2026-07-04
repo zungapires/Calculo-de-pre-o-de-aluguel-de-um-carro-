@@ -1,0 +1,55 @@
+
+<ion-content>
+  <ion-header class="ion-no-border">
+    <ion-toolbar>
+      <ion-title>Pesquisar Usuários</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="search-container">
+    <!-- Campo de busca -->
+    <ion-item>
+      <ion-icon name="search-outline" slot="start" color="medium"></ion-icon>
+      <ion-input [(ngModel)]="query" placeholder="Digite o nome ou email do usuário"></ion-input>
+    </ion-item>
+
+    <!-- Botão de pesquisa -->
+    <ion-button expand="block" shape="round" color="success" (click)="Pesquisar()">
+      <ion-icon name="search-outline" slot="start"></ion-icon>
+      Pesquisar
+    </ion-button>
+
+    <!-- Botão de voltar -->
+    <ion-button expand="block" color="danger" shape="round" (click)="voltar()">
+      <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+      Voltar
+    </ion-button>
+  </div>
+
+  <!-- Exibir o resultado da pesquisa -->
+  <div class="results-container" *ngIf="result.length > 0">
+    <h2>
+      <ion-icon name="people-outline"></ion-icon>
+      Resultados Encontrados
+    </h2>
+    <ion-list>
+      <ion-item *ngFor="let user of result" lines="full">
+        <ion-icon name="person-outline" slot="start" color="tertiary"></ion-icon>
+        <ion-label color="tertiary">
+          <h2>{{ user.name }}</h2>
+          <p>{{ user.email }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- Exibir mensagem de erro caso não encontre resultados -->
+  <div class="error-message" *ngIf="notFoundMessage">
+    <ion-text>
+      <p>
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        {{ notFoundMessage }}
+      </p>
+    </ion-text>
+  </div>
+</ion-content>

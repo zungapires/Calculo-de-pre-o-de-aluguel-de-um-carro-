@@ -1,0 +1,7 @@
+{
+  "name": "calculo-de-custo-de-servico-de-entrega-pizza-hut",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

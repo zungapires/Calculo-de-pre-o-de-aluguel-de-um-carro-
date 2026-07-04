@@ -1,0 +1,74 @@
+
+
+  <ion-content>
+  <ion-header class="ion-no-border">
+    <ion-toolbar>
+      <ion-title>
+        <ion-icon name="speedometer-outline"></ion-icon>
+        Dashboard
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="dashboard-container">
+    <!-- Cartão de boas-vindas -->
+    <div class="welcome-card">
+      <div class="user-info">
+        <ion-avatar>
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </ion-avatar>
+        <div class="user-details">
+          <h2>Bem-vindo(a),</h2>
+          <h3>{{ user?.username }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid de ações principais -->
+    <div class="action-grid">
+      <!-- Cartão Início -->
+      <div class="action-card" (click)="logout()">
+        <div class="card-icon">
+          <ion-icon name="home-outline"></ion-icon>
+        </div>
+        <h3>Início</h3>
+        <p>Voltar para a tela inicial</p>
+      </div>
+
+      <!-- Cartão Visualizar Dados -->
+      <div class="action-card" (click)="simulateProcessing('visualizar')">
+        <div class="card-icon">
+          <ion-icon name="list"></ion-icon>
+        </div>
+        <h3>Visualizar Dados</h3>
+        <p>Acesse suas informações</p>
+      </div>
+
+      <!-- Cartão Cálculo -->
+      <div class="action-card" (click)="simulateProcessing('home')">
+        <div class="card-icon">
+          <ion-icon name="calculator-outline"></ion-icon>
+        </div>
+        <h3>Calculadora</h3>
+        <p>Calcule o valor total a pagar</p>
+      </div>
+
+      <!-- Cartão Ver Meus Recibos -->
+      <div class="action-card" (click)="simulateProcessing('recibos')">
+        <div class="card-icon">
+          <ion-icon name="document-text-outline"></ion-icon>
+        </div>
+        <h3>Meus Recibos</h3>
+        <p>Veja o histórico de seus recibos emitidos</p>
+      </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div *ngIf="isProcessing" class="loading-overlay">
+      <div class="loading-content">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Processando sua solicitação...</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

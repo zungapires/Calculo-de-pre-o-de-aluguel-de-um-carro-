@@ -1,0 +1,348 @@
+/* ====== Página de Recibos - Estilos Limpos ====== */
+/* Mantém coerência com o tema definido em src/global.scss */
+
+/* ====== HEADER ====== */
+ion-header {
+  --background: linear-gradient(90deg, #0d47a1 0%, #1565c0 100%);
+  box-shadow: 0 4px 12px rgba(13, 71, 161, 0.15);
+}
+
+ion-header ion-toolbar {
+  --background: transparent;
+  --border-bottom: none;
+  padding: 0 8px;
+}
+
+ion-header ion-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+ion-header .back-btn {
+  --color: #fff;
+  --icon-font-size: 24px;
+  margin-right: 8px;
+}
+
+ion-header ion-button {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --min-height: 40px;
+}
+
+ion-content {
+  --background: #f3f8ff;
+}
+
+/* ====== CONTAINER ====== */
+.recibos-container {
+  padding: 18px;
+  position: relative;
+}
+
+/* ====== GRID & CARDS ====== */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.recibo-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border 0.16s ease;
+  cursor: pointer;
+}
+
+.recibo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  border: 1.5px solid #ffeaea;
+}
+
+/* ====== CARD LAYOUT ====== */
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+
+.card-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff3f3, #ffeaea);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ion-color-primary);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  font-size: 1.2rem;
+}
+
+.details .name {
+  font-weight: 700;
+  color: #222;
+}
+
+.details .info {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.card-middle {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.card-middle .card-body {
+  align-items: center;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.card-actions button {
+  min-width: 100px;
+}
+
+/* ====== BUTTONS ====== */
+.btn-primary {
+  background: var(--ion-color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--ion-color-primary-shade);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ion-color-primary);
+  border: 2px solid var(--ion-color-primary);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--ion-color-primary);
+  color: #fff;
+}
+
+.btn-print {
+  margin-left: 8px;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #e0e0e0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #333;
+  cursor: pointer;
+}
+
+/* ====== HEADER TOOLBAR ====== */
+.recibos-toolbar {
+  --background: transparent;
+  color: #fff;
+  padding: 8px 16px;
+  display: none;
+}
+
+.recibos-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+
+.recibos-header-container .header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.recibos-header-container .header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recibos-header-container .header-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0;
+  color: #fff;
+}
+
+.recibos-header-container .header-subtitle {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+.recibos-count {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ====== SEARCH ====== */
+.recibos-title-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-wrapper {
+  flex: 1;
+  max-width: 620px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* ====== EMPTY STATE ====== */
+.recibos-container .empty {
+  text-align: center;
+  padding: 36px 20px;
+  color: #666;
+}
+
+/* ====== BACKGROUND ====== */
+.recibos-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(23, 23, 23, 0.6), rgba(23, 23, 23, 0.5)),
+    url('/assets/imagens/carro.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: none;
+}
+
+/* ====== PREVIEW PANEL ====== */
+.preview-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1200;
+}
+
+.preview-panel {
+  position: fixed;
+  left: 50%;
+  top: 6vh;
+  transform: translateX(-50%);
+  width: 92%;
+  max-width: 920px;
+  max-height: 88vh;
+  overflow: auto;
+  background: transparent;
+  z-index: 1250;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+.preview-actions button {
+  margin-left: 8px;
+}
+
+.preview-body {
+  background: transparent;
+}
+
+.preview-panel .resultado-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.18);
+  padding: 18px;
+}
+
+.preview-panel .resultado-card,
+.preview-panel .resultado-card * {
+  color: #222 !important;
+}
+
+/* ====== PRINT STYLES ====== */
+@media print {
+  body.print-only-receipt * {
+    visibility: hidden !important;
+  }
+
+  body.print-only-receipt .preview-panel,
+  body.print-only-receipt .preview-panel * {
+    visibility: visible !important;
+  }
+
+  body.print-only-receipt .preview-panel {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 720px) {
+  .recibos-header-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  .recibos-header-container .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .recibo-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

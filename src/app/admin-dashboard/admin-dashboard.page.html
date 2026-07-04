@@ -1,0 +1,60 @@
+<!-- admin-dashboard.page.html -->
+
+
+<ion-content  style="--background: url('/assets/imagens/cars1.jpg') no-repeat center center / cover;">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Principal</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="center-welcome">
+    <h1>Bem vindo, {{ loggedUserName }}</h1>
+  </div>
+
+  <nav class="right-nav" aria-label="Navegação direita">
+    <ion-list>
+      <ion-item lines="none">
+        <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+        <ion-label color="tertiary">{{ loggedUserName }}</ion-label>
+      </ion-item>
+
+      <ion-item button routerLink="/login">
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        <ion-label>Início</ion-label>
+      </ion-item>
+
+      <ion-item button routerLink="/registro">
+        <ion-icon name="add-circle" slot="start"></ion-icon>
+        <ion-label>Registrar</ion-label>
+      </ion-item>
+
+      <ion-item button routerLink="/visualizar">
+        <ion-icon name="list" slot="start"></ion-icon>
+        <ion-label>Visualizar</ion-label>
+      </ion-item>
+
+      <ion-item button routerLink="/pesquisar">
+        <ion-icon name="search" slot="start"></ion-icon>
+        <ion-label>Pesquisar</ion-label>
+      </ion-item>
+
+      <ion-item button routerLink="/home">
+        <ion-icon name="calculator-outline" slot="start"></ion-icon>
+        <ion-label>Dylen rent a car</ion-label>
+      </ion-item>
+
+      <ion-item button routerLink="/recibos">
+        <ion-icon name="document-text-outline" slot="start"></ion-icon>
+        <ion-label>Recibos</ion-label>
+      </ion-item>
+
+      <ion-item button (click)="logout()">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        <ion-label>Sair</ion-label>
+      </ion-item>
+    </ion-list>
+  </nav>
+
+  
+</ion-content>

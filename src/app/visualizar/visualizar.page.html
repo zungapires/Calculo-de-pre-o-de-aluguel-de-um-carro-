@@ -1,0 +1,86 @@
+<ion-content>
+  <ion-header class="ion-no-border">
+    <ion-toolbar>
+      <ion-title>Lista de Usuários</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="content-container">
+    <!-- Barra de pesquisa -->
+    <ion-searchbar [(ngModel)]="searchTerm" 
+                   (ionInput)="filterList()"
+                   placeholder="Buscar usuários..."
+                   animated>
+    </ion-searchbar>
+
+    <!-- Lista de usuários -->
+    <ion-list>
+      <div class="user-card" *ngFor="let user of filteredUsers; let i = index">
+        <!-- Modo de visualização -->
+        <div class="user-info" *ngIf="isEditing !== i">
+          <ion-label>
+            <p><strong>Nome:</strong> {{ user.name }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Senha:</strong> {{ user.password }}</p>
+          </ion-label>
+          
+          <div class="button-group">
+            <ion-button fill="clear" color="primary" (click)="startEditing(i)">
+              <ion-icon name="pencil-outline" slot="start"></ion-icon>
+              Editar
+            </ion-button>
+            <ion-button fill="clear" color="danger" (click)="deleteUser(i)">
+              <ion-icon name="trash-outline" slot="start"></ion-icon>
+              Apagar
+            </ion-button>
+          </div>
+        </div>
+
+        <!-- Modo de edição -->
+        <div class="edit-form" *ngIf="isEditing === i">
+          <ion-input [(ngModel)]="filteredUsers[i].name" 
+                     placeholder="Nome"
+                     class="edit-input">
+          </ion-input>
+          <ion-input [(ngModel)]="filteredUsers[i].email" 
+                     placeholder="Email"
+                     type="email"
+                     class="edit-input">
+          </ion-input>
+          <ion-input [(ngModel)]="filteredUsers[i].password" 
+                     placeholder="Senha"
+                     type="password"
+                     class="edit-input">
+          </ion-input>
+
+          <div class="button-group">
+            <ion-button color="primary" (click)="saveEdit(i)">
+              <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+              Salvar
+            </ion-button>
+            <ion-button color="danger" (click)="cancelEdit()">
+              <ion-icon name="close-outline" slot="start"></ion-icon>
+              Cancelar
+            </ion-button>
+          </div>
+        </div>
+      </div>
+    </ion-list>
+
+    <!-- Mensagem se não houver usuários -->
+    <div class="empty-message" *ngIf="filteredUsers.length === 0">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <p>Nenhum usuário encontrado.</p>
+    </div>
+
+    <!-- Botão Voltar -->
+    <ion-button class="back-button" 
+                color="danger" 
+                expand="block" 
+                shape="round" 
+                (click)="voltar()">
+      <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+      Voltar
+    </ion-button>
+  </div>
+</ion-content>

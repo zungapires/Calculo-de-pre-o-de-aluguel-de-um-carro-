@@ -1,0 +1,131 @@
+ion-content {
+  --background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('../../assets/imagens/david-blume-4XbAOoJvdLY-unsplash.jpg') no-repeat center center / cover;
+}
+
+ion-header {
+  ion-toolbar {
+    --background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+
+    ion-title {
+      color: white;
+      font-weight: 600;
+      font-size: 24px;
+      text-align: center;
+      padding: 15px 0;
+      text-transform: capitalize;
+    }
+  }
+}
+
+.edit-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 20px auto;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+
+  .section-title {
+    color: #333;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 20px 0;
+    padding-left: 16px;
+  }
+
+  ion-item {
+    --background: transparent;
+    --border-radius: 12px;
+    margin-bottom: 16px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 16px;
+
+    &.item-has-focus {
+      --highlight-color: #ea0909;
+    }
+
+    ion-label {
+      color: #333;
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    ion-input {
+      --color: #333;
+      font-size: 16px;
+      --padding-start: 16px;
+      --padding-end: 16px;
+    }
+  }
+
+  ion-button {
+    margin: 20px 0;
+    height: 50px;
+    --border-radius: 25px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+
+    &[color="primary"] {
+      --background: #3880ff;
+      --box-shadow: 0 4px 15px rgba(56, 128, 255, 0.3);
+      
+      &:hover {
+        --background: #3171e0;
+        transform: translateY(-2px);
+      }
+    }
+
+    &[color="danger"] {
+      --background: #ea0909;
+      --box-shadow: 0 4px 15px rgba(234, 9, 9, 0.3);
+      
+      &:hover {
+        --background: #cc0808;
+        transform: translateY(-2px);
+      }
+    }
+
+    ion-icon {
+      margin-right: 10px;
+      font-size: 20px;
+    }
+  }
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100px;
+
+  ion-spinner {
+    --color: #3880ff;
+  }
+}
+
+.error-message {
+  color: #ea0909;
+  text-align: center;
+  font-size: 16px;
+  margin: 10px 0;
+  padding: 10px;
+  background: rgba(234, 9, 9, 0.1);
+  border-radius: 10px;
+}
+
+.success-message {
+  color: #2dd36f;
+  text-align: center;
+  font-size: 16px;
+  margin: 10px 0;
+  padding: 10px;
+  background: rgba(45, 211, 111, 0.1);
+  border-radius: 10px;
+}
